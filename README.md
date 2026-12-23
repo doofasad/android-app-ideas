@@ -1,14 +1,23 @@
 # Android App Ideas
 
-## 1. QuietHours — Context-Aware Focus & Notification Digest
+## 1. Breakthrough — Smart Silent Mode & Notification Digest *(Merged with QuietHours)*
 - **Category:** Digital Wellbeing / Productivity
-- **Problem:** Constant notifications break focus, while standard Do Not Disturb is all-or-nothing and causes anxiety about missing urgent alerts.
-- **Target Audience:** Students, remote workers, and professionals dealing with notification fatigue.
-- **Core Features:**
-  - Intercepts non-urgent notifications during scheduled focus blocks or specific locations.
-  - Groups silenced alerts into a clean, summarized digest delivered at break times.
-  - Smart exceptions for repeated calls, VIP contacts, or urgent keywords (e.g., "OTP", "emergency").
-- **Key Android Capabilities:** `NotificationListenerService`, `WorkManager`, Geofencing / Location APIs.
+- **Problem:** Android's Do Not Disturb is all-or-nothing—important calls and urgent messages (like OTPs or emergencies) get silenced when it's on, while every marketing call and group ping breaks focus when it's off. Built-in phone modes don't solve the repeated-caller problem or give you a calm digest of what you missed.
+- **Target Audience:** Students, remote workers, and heavy phone users who want deep focus without missing urgent calls or feeling FOMO.
+- **Core Features (v1 — Best of Both Worlds):**
+  - **VIP Breakthrough:** Calls and messages from chosen contacts always ring/notify, even in Focus mode.
+  - **Repeat-Call Breakthrough:** If the same number calls again within a set window (e.g., 2 calls in 3 minutes), the second call rings through.
+  - **Urgent Keyword Breakthrough:** Notifications containing user-defined keywords (e.g., `"OTP"`, `"emergency"`, `"delivery"`) break through immediately.
+  - **QuietHours Digest:** Non-urgent notifications are silently intercepted during Focus/Sleep/Meeting blocks and delivered as a clean, grouped summary at scheduled break times or when Focus ends.
+  - **Schedule, Calendar & Location Automation:** Auto-enable Focus mode for picked hours, calendar events, or locations, plus 1-tap manual modes (Focus, Sleep, Meeting) with auto-return.
+  - **Breakthrough & Digest Log:** History list showing what broke through (and which rule matched) vs. what was silenced into the digest.
+- **First Version Screens:** Home (current mode, recent breakthroughs/digest count, next auto change), Rules (switches with 1 setting each), VIP Picker (contacts with star toggle), Digest & History, Permissions & Battery Health Page.
+- **Monetization:** Free (core rules, 5 VIP contacts, basic digest); Pro at ₹149 one-time (unlimited rules/VIPs, calendar/location automation, custom keywords, >7-day history).
+- **Build Notes & Risks:**
+  - Kotlin + Jetpack Compose + `Room` + `WorkManager`, offline-first, no server/account.
+  - **Key Android Capabilities:** `CallScreeningService`, `NotificationListenerService`, `NotificationManager` (DND access), `AlarmManager`, `CalendarContract`.
+  - **Platform Risks:** Special DND & Notification Listener permissions, OEM variations in call-screening APIs, and aggressive OEM battery savers killing background processes.
+- **Validation:** Interview 15–20 heavy phone users about missed urgent calls in silent mode; dogfood on a daily-driver phone for 2 weeks to uncover OEM/battery quirks.
 
 ---
 
@@ -24,27 +33,7 @@
 
 ---
 
-## 3. Breakthrough — Smart Silent Mode That Knows When to Ring Anyway
-*(Source: WABI AI Agent)*
-- **Category:** Digital Wellbeing / Utility
-- **Problem:** Android's Do Not Disturb is all-or-nothing—important calls get silenced when it's on, and every marketing call or group ping rings through when it's off. Built-in phone modes don't solve the repeated-caller problem (e.g., a family member calling twice in three minutes during an emergency).
-- **Target Audience:** Heavy phone users who miss urgent calls in silent mode or constantly toggle DND manually.
-- **Core Features (v1):**
-  - **VIP Breakthrough:** Calls from chosen contacts always ring, even in focus mode.
-  - **Repeat-Call Breakthrough:** If the same number calls again within a set window (e.g., 2 calls in 3 minutes), the second call rings through.
-  - **Schedule & Calendar Automation:** Auto-enable focus mode for picked hours or calendar events.
-  - **Manual Modes:** One-tap Focus, Sleep, or Meeting modes with auto-return to normal after a chosen duration.
-  - **Breakthrough Log:** History list showing silenced vs. breakthrough calls and the rule matched.
-- **First Version Screens:** Home (current mode, recent blocks/breakthroughs, next auto change), Rules (5 switches with 1 setting each), VIP Picker (contacts with star toggle), History, Permissions Page (DND access, call detection, battery exemption).
-- **Monetization:** Free (3 rules, 5 VIP contacts); Pro at ₹149 one-time (unlimited rules/VIPs, calendar automation, >7-day history).
-- **Build Notes & Risks:**
-  - Kotlin + local DB, offline-first, no server/account. ~2–3 weeks for working v1, 4–6 weeks with polish.
-  - Platform risks: Special DND permission, OEM variations in call-screening APIs, and aggressive OEM battery savers killing background processes.
-- **Validation:** Interview 15–20 heavy phone users about the last time silent mode caused a missed important call; test on a daily-driver phone for 2 weeks to uncover OEM/battery issues.
-
----
-
-## 4. PocketReplay — Save the Last 60 Seconds, After It Happens
+## 3. PocketReplay — Save the Last 60 Seconds, After It Happens
 *(Source: WABI AI Agent)*
 - **Category:** Utility / Audio Capture
 - **Problem:** Incidents (roadside arguments, shop disputes, shouted vehicle numbers) happen suddenly; traditional recorders only help if you pressed record beforehand.
@@ -64,7 +53,7 @@
 
 ---
 
-## 5. Sleep Breathing Recorder — Recording a Parent's Night for a Doctor
+## 4. Sleep Breathing Recorder — Recording a Parent's Night for a Doctor
 *(Source: Instinct)*
 - **Category:** Health / Caregiving Utility
 - **Problem:** Existing apps like SnoreLab are built for self-trackers chasing a snore score in English—not for an adult child recording an aging parent's night to hand a doctor clear, readable clinical evidence.
@@ -81,7 +70,7 @@
 
 ---
 
-## 6. Two-Tap Spend Logger — Capturing a Payment at the Moment It Happens
+## 5. Two-Tap Spend Logger — Capturing a Payment at the Moment It Happens
 *(Source: Instinct)*
 - **Category:** Personal Finance / Productivity *(Best as a Personal Tool)*
 - **Problem:** Automatic expense trackers in India require invasive SMS or Accessibility screen-reading permissions, or tie into lending funnels.
@@ -93,5 +82,3 @@
   - In India, expense tracking is mostly a lending funnel rather than a paid subscription category.
 - **Recommendation:** Not recommended as a commercial business, but worth building as a **weekend personal tool** (e.g., to automate your own Notion tracker) or as a niche privacy-first screenshot utility.
 - **Reference:** [UPI Expense Tracker Market Check](https://kedil.money/blog/best-upi-expense-tracker-app)
-
-
