@@ -62,3 +62,36 @@
   - Battery drain from continuous buffering requires Guard Mode to be an intentional session, not always-on; measure drain over a 2-hour session early.
 - **Validation:** Prototype the buffer + Quick Settings tile first and test with 10 people during commutes/market trips for a week to check if real saves happen and if battery drain is acceptable.
 
+---
+
+## 5. Sleep Breathing Recorder — Recording a Parent's Night for a Doctor
+*(Source: Instinct)*
+- **Category:** Health / Caregiving Utility
+- **Problem:** Existing apps like SnoreLab are built for self-trackers chasing a snore score in English—not for an adult child recording an aging parent's night to hand a doctor clear, readable clinical evidence.
+- **Target Audience:** Caregivers / adult children preparing for an ENT or pulmonology consultation for a parent.
+- **Core Features & Pitch:**
+  - Simple overnight mic recording focused on capturing breathing/snoring/apnea-like events.
+  - **The Report is the Product:** Generates a clean, doctor-readable report (not a gadget screenshot) highlighting notable overnight events and timestamps for consultation.
+- **Monetization:** One-time ₹199–₹399 per report (or free app with paid doctor-report export). Subscriptions don't fit because buyers stop once the doctor gives an answer.
+- **Market & Ceiling:**
+  - SnoreLab owns Play Store search ($5.99–$9.99/mo US, ₹599/yr India), so distribution needs a non-search reach route.
+  - Honest ceiling: small one-time-purchase niche unless pivoting to B2B2C via ENT/pulmonology clinics (which requires clinical validation and long sales cycles).
+- **Validation:** Record 5 nights on a parent first. If it catches a real event and a doctor takes the report seriously, that proves the concept.
+- **Reference:** [SnoreLab Pricing](https://apppriceatlas.com/subscriptions/snorelab-record-your-snoring-snorelab-premium-yearly/) | [SnoreLab App Store](https://apps.apple.com/us/app/snorelab-record-your-snoring/id529443604)
+
+---
+
+## 6. Two-Tap Spend Logger — Capturing a Payment at the Moment It Happens
+*(Source: Instinct)*
+- **Category:** Personal Finance / Productivity *(Best as a Personal Tool)*
+- **Problem:** Automatic expense trackers in India require invasive SMS or Accessibility screen-reading permissions, or tie into lending funnels.
+- **Target Audience:** Primarily a personal weekend utility (e.g., feeding a personal Notion expense tracker); privacy-conscious users who refuse SMS/Accessibility access.
+- **Core Features:**
+  - Minimal 2-tap capture at payment time, or a privacy-first **screenshot-only** parser (you hand it a payment screenshot, no SMS or screen-access permissions needed).
+- **Market Reality & Monetization:**
+  - Extremely crowded in India and hard to monetize as a standalone app: free/bank-backed competitors exist (axio/Walnut, Fold via RBI Account Aggregator at ₹999/yr, plus open-source offline Accessibility trackers).
+  - In India, expense tracking is mostly a lending funnel rather than a paid subscription category.
+- **Recommendation:** Not recommended as a commercial business, but worth building as a **weekend personal tool** (e.g., to automate your own Notion tracker) or as a niche privacy-first screenshot utility.
+- **Reference:** [UPI Expense Tracker Market Check](https://kedil.money/blog/best-upi-expense-tracker-app)
+
+
